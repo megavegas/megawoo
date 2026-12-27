@@ -4,11 +4,11 @@ Tags: woocommerce, invoice, pdf, stock, excel
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-فاکتور رسمی فارسی برای ووکامرس عادی، تنظیمات شرکت، دانلود PDF، و بروزرسانی قیمت و موجودی.
+فاکتور ووکامرس برای ایران، اروپا، عربی، آمریکا، چین و هند؛ تنظیمات شرکت، دانلود PDF، و بروزرسانی قیمت و موجودی.
 
 == Description ==
 
@@ -27,6 +27,11 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. از منوی مگاوو تنظیمات را ذخیره کنید.
 
 == Changelog ==
+
+= 1.2.0 =
+* استاندارد بازارهای اروپا، عربی، آمریکا، چین و هند.
+* زبان فارسی، انگلیسی، عربی، چینی و هندی روی فاکتور.
+* آماده‌سازی نسخه قابل‌ارائه با ionCube Loader.
 
 = 1.1.0 =
 * فونت ایران‌سنس و ده مدل نمایش فاکتور.

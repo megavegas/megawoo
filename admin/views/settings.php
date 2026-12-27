@@ -18,6 +18,32 @@ $media_fields = [
         <input type="hidden" name="action" value="megawoo_save_settings">
         <?php wp_nonce_field('megawoo_save_settings'); ?>
 
+        <h2>بازار و زبان فاکتور</h2>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th>استاندارد بازار</th>
+                <td>
+                    <select name="market_region">
+                        <?php foreach (MegaWoo_Locale::regions() as $id => $region) : ?>
+                            <option value="<?php echo esc_attr($id); ?>" <?php selected($settings['market_region'] ?? 'iran', $id); ?>><?php echo esc_html($region['label']); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <p class="description">زبان، جهت صفحه، تقویم، اعشار، برچسب مالیات و عنوان فاکتور از همین انتخاب ساخته می‌شود. ایران پیش‌فرض است.</p>
+                </td>
+            </tr>
+            <tr>
+                <th>زبان فاکتور</th>
+                <td>
+                    <select name="invoice_lang">
+                        <option value="auto" <?php selected($settings['invoice_lang'] ?? 'auto', 'auto'); ?>>مطابق بازار</option>
+                        <?php foreach (MegaWoo_I18n::languages() as $code => $label) : ?>
+                            <option value="<?php echo esc_attr($code); ?>" <?php selected($settings['invoice_lang'] ?? 'auto', $code); ?>><?php echo esc_html($label); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
         <h2>اطلاعات شرکت</h2>
         <table class="form-table" role="presentation">
             <tr><th>نام شرکت</th><td><input type="text" name="company_name" class="regular-text" value="<?php echo esc_attr($settings['company_name']); ?>"></td></tr>
@@ -25,6 +51,11 @@ $media_fields = [
             <tr><th>شناسه ملی</th><td><input type="text" name="national_id" class="regular-text" value="<?php echo esc_attr($settings['national_id']); ?>"></td></tr>
             <tr><th>شماره اقتصادی</th><td><input type="text" name="economic_code" class="regular-text" value="<?php echo esc_attr($settings['economic_code']); ?>"></td></tr>
             <tr><th>شماره ثبت</th><td><input type="text" name="registration_number" class="regular-text" value="<?php echo esc_attr($settings['registration_number']); ?>"></td></tr>
+            <tr><th>شماره VAT اروپا</th><td><input type="text" name="vat_number" class="regular-text" value="<?php echo esc_attr($settings['vat_number'] ?? ''); ?>"></td></tr>
+            <tr><th>شماره مالیاتی عربی TRN</th><td><input type="text" name="trn" class="regular-text" value="<?php echo esc_attr($settings['trn'] ?? ''); ?>"></td></tr>
+            <tr><th>EIN آمریکا</th><td><input type="text" name="ein" class="regular-text" value="<?php echo esc_attr($settings['ein'] ?? ''); ?>"></td></tr>
+            <tr><th>کد اعتبار چین USCC</th><td><input type="text" name="uscc" class="regular-text" value="<?php echo esc_attr($settings['uscc'] ?? ''); ?>"></td></tr>
+            <tr><th>GSTIN هند</th><td><input type="text" name="gstin" class="regular-text" value="<?php echo esc_attr($settings['gstin'] ?? ''); ?>"></td></tr>
             <tr><th>استان</th><td><input type="text" name="state" class="regular-text" value="<?php echo esc_attr($settings['state']); ?>"></td></tr>
             <tr><th>شهر</th><td><input type="text" name="city" class="regular-text" value="<?php echo esc_attr($settings['city']); ?>"></td></tr>
             <tr><th>نشانی</th><td><input type="text" name="address" class="large-text" value="<?php echo esc_attr($settings['address']); ?>"></td></tr>
@@ -103,8 +134,10 @@ $media_fields = [
                 <th>تقویم تاریخ</th>
                 <td>
                     <select name="date_calendar">
+                        <option value="auto" <?php selected($settings['date_calendar'], 'auto'); ?>>مطابق بازار</option>
                         <option value="jalali" <?php selected($settings['date_calendar'], 'jalali'); ?>>شمسی</option>
                         <option value="gregorian" <?php selected($settings['date_calendar'], 'gregorian'); ?>>میلادی</option>
+                        <option value="hijri" <?php selected($settings['date_calendar'], 'hijri'); ?>>قمری</option>
                     </select>
                 </td>
             </tr>

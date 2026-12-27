@@ -3,19 +3,19 @@
     <div class="land-head">
         <?php include MEGAWOO_DIR . 'templates/partials/logos.php'; ?>
         <div>
-            <h1><?php echo megawoo_h($data['title']); ?> عمده</h1>
+            <h1><?php echo megawoo_h($data['title']); ?> <?php echo megawoo_te('wholesale'); ?></h1>
             <div><?php echo megawoo_h($seller['name']); ?></div>
         </div>
         <div>
-            <div>شماره <span class="number"><?php echo megawoo_h($data['invoice_number']); ?></span></div>
-            <div>تاریخ <span class="number"><?php echo megawoo_h($data['date']); ?></span></div>
-            <div>خریدار: <?php echo megawoo_h($buyer['name']); ?></div>
+            <div><?php echo megawoo_te('number'); ?> <span class="number"><?php echo megawoo_h($data['invoice_number']); ?></span></div>
+            <div><?php echo megawoo_te('date'); ?> <span class="number"><?php echo megawoo_h($data['date']); ?></span></div>
+            <div><?php echo megawoo_te('buyer'); ?>: <?php echo megawoo_h($buyer['name']); ?></div>
         </div>
     </div>
     <table class="items-table">
         <thead>
             <tr>
-                <th>#</th><th>کد</th><th>شرح کالا</th><th>تعداد</th><th>واحد</th><th>فی</th><th>تخفیف</th><?php if ($show_vat) : ?><th>مالیات</th><?php endif; ?><th>مبلغ</th>
+                <th>#</th><th><?php echo megawoo_te('code_short'); ?></th><th><?php echo megawoo_te('description'); ?></th><th><?php echo megawoo_te('qty'); ?></th><th><?php echo megawoo_te('unit'); ?></th><th><?php echo megawoo_te('price'); ?></th><th><?php echo megawoo_te('discount'); ?></th><?php if ($show_vat) : ?><th><?php echo megawoo_h($tax_name); ?></th><?php endif; ?><th><?php echo megawoo_te('amount'); ?></th>
             </tr>
         </thead>
         <tbody>
@@ -34,7 +34,7 @@
         <?php endforeach; ?>
         </tbody>
         <tfoot>
-            <tr><td colspan="<?php echo $show_vat ? 8 : 7; ?>">جمع کل</td><td class="ltr"><?php echo megawoo_n($data['totals']['grand_total']); ?></td></tr>
+            <tr><td colspan="<?php echo $show_vat ? 8 : 7; ?>"><?php echo megawoo_te('grand_short'); ?></td><td class="ltr"><?php echo megawoo_n($data['totals']['grand_total']); ?></td></tr>
         </tfoot>
     </table>
     <?php include MEGAWOO_DIR . 'templates/partials/notes.php'; ?>

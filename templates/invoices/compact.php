@@ -6,10 +6,10 @@
             <h1><?php echo megawoo_h($data['title']); ?></h1>
             <div><?php echo megawoo_h($seller['name']); ?> | <?php echo megawoo_h($data['invoice_number']); ?> | <?php echo megawoo_h($data['date']); ?></div>
         </div>
-        <div class="compact-buyer">خریدار: <?php echo megawoo_h($buyer['name']); ?><br><?php echo megawoo_h($buyer['phone']); ?></div>
+        <div class="compact-buyer"><?php echo megawoo_te('buyer'); ?>: <?php echo megawoo_h($buyer['name']); ?><br><?php echo megawoo_h($buyer['phone']); ?></div>
     </div>
     <table class="items-table">
-        <thead><tr><th>#</th><th>کالا</th><th>تعداد</th><th>فی</th><th>مبلغ</th></tr></thead>
+        <thead><tr><th>#</th><th><?php echo megawoo_te('item'); ?></th><th><?php echo megawoo_te('qty'); ?></th><th><?php echo megawoo_te('price'); ?></th><th><?php echo megawoo_te('amount'); ?></th></tr></thead>
         <tbody>
         <?php foreach ($data['items'] as $item) : ?>
             <tr>
@@ -22,7 +22,7 @@
         <?php endforeach; ?>
         </tbody>
     </table>
-    <div class="compact-total">جمع: <strong><?php echo megawoo_n($data['totals']['grand_total']); ?></strong> <?php echo megawoo_h($data['currency_label']); ?></div>
+    <div class="compact-total"><?php echo megawoo_te('sum'); ?>: <strong><?php echo megawoo_n($data['totals']['grand_total']); ?></strong> <?php echo megawoo_h($data['currency_label']); ?></div>
     <?php include MEGAWOO_DIR . 'templates/partials/notes.php'; ?>
     <?php include MEGAWOO_DIR . 'templates/partials/signatures.php'; ?>
 </div>

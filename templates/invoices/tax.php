@@ -1,24 +1,27 @@
 <?php if (!defined('ABSPATH')) { exit; } ?>
 <div class="invoice-container">
-    <div class="tax-banner">صورتحساب فروش کالا و خدمات</div>
+    <div class="tax-banner"><?php echo megawoo_te('tax_banner'); ?></div>
     <div class="invoice-header">
         <?php include MEGAWOO_DIR . 'templates/partials/logos.php'; ?>
         <div class="invoice-title"><h1><?php echo megawoo_h($data['title']); ?></h1></div>
-        <div class="invoice-meta">شماره مالیاتی / داخلی<br><strong class="number"><?php echo megawoo_h($data['invoice_number']); ?></strong><br><?php echo megawoo_h($data['date']); ?></div>
+        <div class="invoice-meta"><?php echo megawoo_te('tax_number'); ?><br><strong class="number"><?php echo megawoo_h($data['invoice_number']); ?></strong><br><?php echo megawoo_h($data['date']); ?></div>
     </div>
     <table class="party-table">
-        <tr><th colspan="4">مشخصات فروشنده</th></tr>
-        <tr><td>نام</td><td><?php echo megawoo_h($seller['name']); ?></td><td>شناسه ملی</td><td class="number"><?php echo megawoo_h(megawoo_dash($seller['national_id'])); ?></td></tr>
-        <tr><td>شماره اقتصادی</td><td class="number"><?php echo megawoo_h(megawoo_dash($seller['economic_code'])); ?></td><td>کدپستی</td><td class="number"><?php echo megawoo_h(megawoo_dash($seller['postal_code'])); ?></td></tr>
-        <tr><td>نشانی</td><td colspan="3"><?php echo megawoo_h(megawoo_dash($seller['address'])); ?></td></tr>
-        <tr><th colspan="4">مشخصات خریدار</th></tr>
-        <tr><td>نام</td><td><?php echo megawoo_h($buyer['name']); ?></td><td>کد ملی</td><td class="number"><?php echo megawoo_h($buyer['national_id']); ?></td></tr>
-        <tr><td>نشانی</td><td colspan="3"><?php echo megawoo_h($buyer['address']); ?></td></tr>
+        <tr><th colspan="4"><?php echo megawoo_te('seller_details'); ?></th></tr>
+        <tr><td><?php echo megawoo_te('name'); ?></td><td><?php echo megawoo_h($seller['name']); ?></td><td><?php echo megawoo_h($id_label); ?></td><td class="number"><?php echo megawoo_h(megawoo_dash($seller_id)); ?></td></tr>
+        <tr><td><?php echo megawoo_h($tax_id_label); ?></td><td class="number"><?php echo megawoo_h(megawoo_dash($seller_tax)); ?></td><td><?php echo megawoo_te('postal'); ?></td><td class="number"><?php echo megawoo_h(megawoo_dash($seller['postal_code'])); ?></td></tr>
+        <tr><td><?php echo megawoo_te('address'); ?></td><td colspan="3"><?php echo megawoo_h(megawoo_dash($seller['address'])); ?></td></tr>
+        <tr><th colspan="4"><?php echo megawoo_te('buyer_details'); ?></th></tr>
+        <tr><td><?php echo megawoo_te('name'); ?></td><td><?php echo megawoo_h($buyer['name']); ?></td><td><?php echo megawoo_te('buyer_id'); ?></td><td class="number"><?php echo megawoo_h($buyer_id); ?></td></tr>
+        <?php if ($buyer_tax !== '') : ?>
+            <tr><td><?php echo megawoo_h($tax_id_label); ?></td><td colspan="3" class="number"><?php echo megawoo_h($buyer_tax); ?></td></tr>
+        <?php endif; ?>
+        <tr><td><?php echo megawoo_te('address'); ?></td><td colspan="3"><?php echo megawoo_h($buyer['address']); ?></td></tr>
     </table>
     <table class="items-table">
         <thead>
             <tr>
-                <th>#</th><th>کد</th><th>شرح</th><th>تعداد</th><th>مبلغ واحد</th><th>مبلغ کل</th><th>تخفیف</th><th>پس از تخفیف</th><?php if ($show_vat) : ?><th>مالیات</th><?php endif; ?><th>جمع</th>
+                <th>#</th><th><?php echo megawoo_te('code_short'); ?></th><th><?php echo megawoo_te('description'); ?></th><th><?php echo megawoo_te('qty'); ?></th><th><?php echo megawoo_te('unit_price'); ?></th><th><?php echo megawoo_te('line_total'); ?></th><th><?php echo megawoo_te('discount'); ?></th><th><?php echo megawoo_te('after_discount'); ?></th><?php if ($show_vat) : ?><th><?php echo megawoo_h($tax_name); ?></th><?php endif; ?><th><?php echo megawoo_te('sum'); ?></th>
             </tr>
         </thead>
         <tbody>
@@ -40,7 +43,7 @@
         <?php endforeach; ?>
         </tbody>
         <tfoot>
-            <tr><td colspan="<?php echo $show_vat ? 9 : 8; ?>">جمع کل</td><td class="ltr"><?php echo megawoo_n($data['totals']['grand_total']); ?></td></tr>
+            <tr><td colspan="<?php echo $show_vat ? 9 : 8; ?>"><?php echo megawoo_te('grand_short'); ?></td><td class="ltr"><?php echo megawoo_n($data['totals']['grand_total']); ?></td></tr>
         </tfoot>
     </table>
     <?php include MEGAWOO_DIR . 'templates/partials/notes.php'; ?>

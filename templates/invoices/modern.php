@@ -3,29 +3,29 @@
     <div class="modern-top">
         <?php include MEGAWOO_DIR . 'templates/partials/logos.php'; ?>
         <div>
-            <div class="modern-kicker">صورتحساب فروش</div>
+            <div class="modern-kicker"><?php echo megawoo_te('sales_slip'); ?></div>
             <h1><?php echo megawoo_h($data['title']); ?></h1>
         </div>
         <div class="modern-chip">
-            <div>شماره <?php echo megawoo_h($data['invoice_number']); ?></div>
+            <div><?php echo megawoo_te('number'); ?> <?php echo megawoo_h($data['invoice_number']); ?></div>
             <div><?php echo megawoo_h($data['date']); ?></div>
         </div>
     </div>
     <div class="modern-cards">
         <div class="modern-card">
-            <h3>فروشنده</h3>
+            <h3><?php echo megawoo_te('seller'); ?></h3>
             <p><?php echo megawoo_h($seller['name']); ?></p>
             <p><?php echo megawoo_h(megawoo_dash($seller['phone'])); ?></p>
             <p><?php echo megawoo_h(megawoo_dash($seller['address'])); ?></p>
         </div>
         <div class="modern-card">
-            <h3>خریدار</h3>
+            <h3><?php echo megawoo_te('buyer'); ?></h3>
             <p><?php echo megawoo_h($buyer['name']); ?></p>
             <p><?php echo megawoo_h($buyer['phone']); ?></p>
             <p><?php echo megawoo_h($buyer['address']); ?></p>
         </div>
         <div class="modern-card accent">
-            <h3>مبلغ قابل پرداخت</h3>
+            <h3><?php echo megawoo_te('payable'); ?></h3>
             <p class="modern-amount"><?php echo megawoo_n($data['totals']['grand_total']); ?></p>
             <p><?php echo megawoo_h($data['currency_label']); ?></p>
         </div>

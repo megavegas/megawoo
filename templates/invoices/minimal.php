@@ -5,9 +5,9 @@
         <h1><?php echo megawoo_h($data['title']); ?></h1>
         <div class="number"><?php echo megawoo_h($data['invoice_number']); ?> — <?php echo megawoo_h($data['date']); ?></div>
     </div>
-    <p class="min-party"><strong><?php echo megawoo_h($seller['name']); ?></strong> برای <strong><?php echo megawoo_h($buyer['name']); ?></strong></p>
+    <p class="min-party"><strong><?php echo megawoo_h($seller['name']); ?></strong> <?php echo megawoo_te('to'); ?> <strong><?php echo megawoo_h($buyer['name']); ?></strong></p>
     <table class="items-table">
-        <thead><tr><th>کالا</th><th>تعداد</th><th>مبلغ</th></tr></thead>
+        <thead><tr><th><?php echo megawoo_te('item'); ?></th><th><?php echo megawoo_te('qty'); ?></th><th><?php echo megawoo_te('amount'); ?></th></tr></thead>
         <tbody>
         <?php foreach ($data['items'] as $item) : ?>
             <tr><td class="name"><?php echo megawoo_h($item['name']); ?></td><td><?php echo megawoo_h($item['quantity']); ?></td><td class="ltr"><?php echo megawoo_n($item['final_price']); ?></td></tr>

@@ -10,11 +10,16 @@ function megawoo_h($value): string
 
 function megawoo_n($value): string
 {
-    return esc_html(number_format((float) $value));
+    return esc_html(MegaWoo_Locale::format_number($value));
 }
 
 function megawoo_dash($value): string
 {
     $value = trim((string) $value);
     return $value !== '' ? $value : '-';
+}
+
+function megawoo_te(string $key): string
+{
+    return esc_html(megawoo_t($key));
 }

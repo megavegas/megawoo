@@ -12,6 +12,10 @@ node_modules/
 vendor/
 dist/
 *.zip
-tools/
+tools/*
+!tools/*.ps1
+!tools/*.md
 tests/output/
 tests/previews/
+ENCODED
+dist/

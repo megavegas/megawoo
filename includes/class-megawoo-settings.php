@@ -50,8 +50,15 @@ class MegaWoo_Settings
             'unpaid_title' => 'پیش‌فاکتور',
             'show_signatures' => '1',
             'customer_can_download' => '1',
-            'date_calendar' => 'jalali',
+            'date_calendar' => 'auto',
             'invoice_template' => 'classic',
+            'market_region' => 'iran',
+            'invoice_lang' => 'auto',
+            'vat_number' => '',
+            'gstin' => '',
+            'ein' => '',
+            'uscc' => '',
+            'trn' => '',
         ];
     }
 
@@ -92,6 +99,7 @@ class MegaWoo_Settings
             'state', 'city', 'address', 'postal_code', 'phone', 'fax', 'email', 'website',
             'currency_label', 'invoice_prefix', 'bank_name', 'bank_branch', 'account_holder',
             'account_number', 'iban', 'card_number', 'paid_title', 'unpaid_title',
+            'vat_number', 'gstin', 'ein', 'uscc', 'trn',
         ];
         foreach ($text_keys as $key) {
             $out[$key] = isset($input[$key]) ? sanitize_text_field((string) $input[$key]) : $d[$key];
@@ -106,8 +114,12 @@ class MegaWoo_Settings
         $out['show_bank'] = !empty($input['show_bank']) ? '1' : '0';
         $out['show_signatures'] = !empty($input['show_signatures']) ? '1' : '0';
         $out['customer_can_download'] = !empty($input['customer_can_download']) ? '1' : '0';
-        $out['date_calendar'] = (($input['date_calendar'] ?? '') === 'gregorian') ? 'gregorian' : 'jalali';
+        $calendar = (string) ($input['date_calendar'] ?? 'auto');
+        $out['date_calendar'] = in_array($calendar, ['auto', 'jalali', 'gregorian', 'hijri'], true) ? $calendar : 'auto';
         $out['invoice_template'] = MegaWoo_Templates::sanitize((string) ($input['invoice_template'] ?? 'classic'));
+        $out['market_region'] = MegaWoo_Locale::sanitize((string) ($input['market_region'] ?? 'iran'));
+        $lang = (string) ($input['invoice_lang'] ?? 'auto');
+        $out['invoice_lang'] = ($lang === 'auto') ? 'auto' : MegaWoo_I18n::sanitize_lang($lang);
 
         foreach (['logo_id', 'logo2_id', 'stamp_id', 'signature_id'] as $media) {
             $out[$media] = isset($input[$media]) ? absint($input[$media]) : 0;
@@ -134,13 +146,34 @@ class MegaWoo_Settings
         if ($custom !== '') {
             return $custom;
         }
+        $region = class_exists('MegaWoo_Locale') ? MegaWoo_Locale::current() : null;
         $code = function_exists('get_woocommerce_currency') ? get_woocommerce_currency() : 'IRR';
         if (in_array($code, ['IRT', 'TOMAN'], true)) {
             return 'تومان';
         }
-        if ($code === 'IRR') {
+        if ($code === 'IRR' && (!$region || ($region['id'] ?? '') === 'iran')) {
             return 'ریال';
         }
-        return $code;
+        if ($region && !empty($region['currency']) && in_array($code, ['IRR', 'IRT', 'TOMAN'], true) === false) {
+            return $code;
+        }
+        if ($region && ($region['id'] ?? '') !== 'iran' && in_array($code, ['IRR', 'IRT', ''], true)) {
+            return (string) $region['currency'];
+        }
+        return $code !== '' ? $code : (string) ($region['currency'] ?? 'IRR');
+    }
+
+    public static function invoice_title(bool $paid, array $settings): string
+    {
+        $custom = $paid ? (string) $settings['paid_title'] : (string) $settings['unpaid_title'];
+        $defaults = self::defaults();
+        $region = MegaWoo_Locale::current($settings);
+        if ($paid && ($custom === '' || $custom === $defaults['paid_title'])) {
+            return (string) $region['paid_title'];
+        }
+        if (!$paid && ($custom === '' || $custom === $defaults['unpaid_title'])) {
+            return (string) $region['unpaid_title'];
+        }
+        return $custom;
     }
 }

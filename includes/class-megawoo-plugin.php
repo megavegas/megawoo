@@ -34,6 +34,8 @@ class MegaWoo_Plugin
 
     public function boot(): void
     {
+        MegaWoo_I18n::boot();
+        MegaWoo_Locale::set_context(MegaWoo_Settings::get());
         MegaWoo_Admin::instance()->hooks();
         MegaWoo_Invoice::instance()->hooks();
         MegaWoo_Catalog::instance()->hooks();

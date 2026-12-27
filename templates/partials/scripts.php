@@ -5,7 +5,7 @@
 function downloadPDF() {
     var btn = document.querySelector('.btn-download');
     var originalText = btn.innerHTML;
-    btn.innerHTML = 'در حال ایجاد...';
+    btn.innerHTML = <?php echo wp_json_encode(megawoo_t('creating_pdf')); ?>;
     btn.disabled = true;
     var element = document.querySelector('.invoice-container');
     var invoiceNumber = <?php echo wp_json_encode($data['invoice_number']); ?>;
@@ -37,7 +37,7 @@ function downloadPDF() {
             btn.innerHTML = originalText;
             btn.disabled = false;
         }).catch(function () {
-            alert('خطا در ایجاد PDF. از چاپ استفاده کنید.');
+            alert(<?php echo wp_json_encode(megawoo_t('pdf_error')); ?>);
             if (toolbar) { toolbar.style.display = 'flex'; }
             document.body.style.paddingTop = '74px';
             btn.innerHTML = originalText;

@@ -69,6 +69,7 @@ class MegaWoo_Invoice
         $template = $this->requested_template();
         $data = $this->sample_data($template);
         nocache_headers();
+        $this->boot_locale($data['settings']);
         include MEGAWOO_DIR . 'templates/invoice.php';
         exit;
     }
@@ -172,6 +173,7 @@ class MegaWoo_Invoice
         }
         $data = $this->attach_template($data, $template, $order_id, false);
         nocache_headers();
+        $this->boot_locale($data['settings']);
         include MEGAWOO_DIR . 'templates/invoice.php';
         exit;
     }
@@ -197,23 +199,48 @@ class MegaWoo_Invoice
             ];
         }
         $data['template_links'] = current_user_can('manage_woocommerce') ? $links : [];
+        return $this->attach_locale($data);
+    }
+
+    private function boot_locale(array $settings): void
+    {
+        MegaWoo_Locale::set_context($settings);
+        MegaWoo_I18n::boot($settings);
+    }
+
+    private function attach_locale(array $data): array
+    {
+        $settings = $data['settings'];
+        $this->boot_locale($settings);
+        $region = MegaWoo_Locale::current($settings);
+        $data['region'] = $region;
+        $data['html_lang'] = MegaWoo_I18n::lang();
+        $data['html_dir'] = MegaWoo_I18n::dir();
+        $data['font_stack'] = MegaWoo_I18n::font_stack();
+        $data['id_label'] = $region['id_label'];
+        $data['tax_id_label'] = $region['tax_id_label'];
+        $data['tax_name'] = $region['tax_name'];
         return $data;
     }
 
     public function sample_data(string $template = ''): array
     {
         $settings = MegaWoo_Settings::get();
+        $this->boot_locale($settings);
         $template = MegaWoo_Templates::sanitize($template !== '' ? $template : MegaWoo_Templates::current());
+        $ids = MegaWoo_Locale::seller_ids($settings);
         $data = [
             'order_id' => 0,
             'invoice_number' => '1404-1001',
-            'date' => MegaWoo_Jalali::format_timestamp(time(), (string) $settings['date_calendar']),
+            'date' => MegaWoo_Locale::format_timestamp(time(), $settings),
             'is_paid' => true,
-            'title' => $settings['paid_title'],
+            'title' => MegaWoo_Settings::invoice_title(true, $settings),
             'seller' => [
                 'name' => $settings['company_name'] !== '' ? $settings['company_name'] : 'فروشگاه نمونه',
                 'economic_code' => $settings['economic_code'] ?: '411111111111',
                 'national_id' => $settings['national_id'] ?: '14000000000',
+                'id_number' => $ids['id_number'] !== '' ? $ids['id_number'] : ($settings['national_id'] ?: '14000000000'),
+                'tax_id' => $ids['tax_id'] !== '' ? $ids['tax_id'] : ($settings['economic_code'] ?: '411111111111'),
                 'registration_number' => $settings['registration_number'] ?: '12345',
                 'state' => $settings['state'] ?: 'تهران',
                 'city' => $settings['city'] ?: 'تهران',
@@ -244,8 +271,8 @@ class MegaWoo_Invoice
                 'email' => 'buyer@example.com',
             ],
             'items' => [
-                ['row' => 1, 'code' => 'SKU-100', 'name' => 'یخچال نمونه', 'quantity' => 1, 'unit' => 'عدد', 'unit_price' => 15000000, 'discount' => 0, 'total_price' => 15000000, 'vat' => 1500000, 'final_price' => 15000000, 'type' => 'product'],
-                ['row' => 2, 'code' => 'SKU-220', 'name' => 'ماشین لباسشویی نمونه', 'quantity' => 2, 'unit' => 'عدد', 'unit_price' => 8000000, 'discount' => 500000, 'total_price' => 16000000, 'vat' => 1550000, 'final_price' => 16000000, 'type' => 'product'],
+                ['row' => 1, 'code' => 'SKU-100', 'name' => 'یخچال نمونه', 'quantity' => 1, 'unit' => megawoo_t('piece'), 'unit_price' => 15000000, 'discount' => 0, 'total_price' => 15000000, 'vat' => 1500000, 'final_price' => 15000000, 'type' => 'product'],
+                ['row' => 2, 'code' => 'SKU-220', 'name' => 'ماشین لباسشویی نمونه', 'quantity' => 2, 'unit' => megawoo_t('piece'), 'unit_price' => 8000000, 'discount' => 500000, 'total_price' => 16000000, 'vat' => 1550000, 'final_price' => 16000000, 'type' => 'product'],
             ],
             'discounts' => [
                 ['name' => 'جشنواره', 'amount' => 500000],
@@ -257,7 +284,7 @@ class MegaWoo_Invoice
                 'vat' => 3050000,
                 'grand_total' => 33550000,
             ],
-            'total_in_words' => $this->number_to_words(33550000) . ' ' . MegaWoo_Settings::currency_label(),
+            'total_in_words' => $this->amount_in_words(33550000, $settings),
             'currency_label' => MegaWoo_Settings::currency_label(),
             'payment_method' => 'پرداخت آنلاین',
             'transaction_id' => 'TRX-1001',
@@ -279,6 +306,7 @@ class MegaWoo_Invoice
         }
 
         $settings = MegaWoo_Settings::get();
+        $this->boot_locale($settings);
         $is_paid = $order->is_paid() || in_array($order->get_status(), ['processing', 'completed'], true);
         $items = $this->collect_items($order, $settings);
         $discounts = $this->collect_discounts($order);
@@ -288,15 +316,15 @@ class MegaWoo_Invoice
         return [
             'order_id' => $order_id,
             'invoice_number' => $invoice_number,
-            'date' => MegaWoo_Jalali::format_order_date($order, (string) $settings['date_calendar']),
+            'date' => MegaWoo_Locale::format_order_date($order, $settings),
             'is_paid' => $is_paid,
-            'title' => $is_paid ? $settings['paid_title'] : $settings['unpaid_title'],
+            'title' => MegaWoo_Settings::invoice_title($is_paid, $settings),
             'seller' => $this->seller($settings),
-            'buyer' => $this->buyer($order),
+            'buyer' => $this->buyer($order, $settings),
             'items' => $items,
             'discounts' => $discounts,
             'totals' => $totals,
-            'total_in_words' => $this->number_to_words((int) round($totals['grand_total'])) . ' ' . MegaWoo_Settings::currency_label(),
+            'total_in_words' => $this->amount_in_words($totals['grand_total'], $settings),
             'currency_label' => MegaWoo_Settings::currency_label(),
             'payment_method' => $order->get_payment_method_title(),
             'transaction_id' => $order->get_transaction_id(),
@@ -338,10 +366,13 @@ class MegaWoo_Invoice
         if ($settings['trade_name'] !== '') {
             $name .= ($name !== '' ? ' (' . $settings['trade_name'] . ')' : $settings['trade_name']);
         }
+        $ids = MegaWoo_Locale::seller_ids($settings);
         return [
             'name' => $name !== '' ? $name : get_bloginfo('name'),
             'economic_code' => $settings['economic_code'],
             'national_id' => $settings['national_id'],
+            'id_number' => $ids['id_number'],
+            'tax_id' => $ids['tax_id'],
             'registration_number' => $settings['registration_number'],
             'state' => $settings['state'],
             'city' => $settings['city'],
@@ -361,7 +392,7 @@ class MegaWoo_Invoice
         ];
     }
 
-    private function buyer($order): array
+    private function buyer($order, array $settings): array
     {
         $name = trim($order->get_billing_first_name() . ' ' . $order->get_billing_last_name());
         if ($name === '') {
@@ -377,7 +408,7 @@ class MegaWoo_Invoice
             }
         }
         $economic = '';
-        foreach (['_billing_economic_code', 'economic_code', '_economic_code'] as $key) {
+        foreach (MegaWoo_Locale::buyer_tax_keys($settings) as $key) {
             $value = trim((string) $order->get_meta($key));
             if ($value !== '') {
                 $economic = $value;
@@ -398,7 +429,9 @@ class MegaWoo_Invoice
             'name' => $name !== '' ? $name : '-',
             'company' => $company,
             'economic_code' => $economic,
+            'tax_id' => $economic,
             'national_id' => $national !== '' ? $national : '-',
+            'id_number' => $national !== '' ? $national : '-',
             'state' => $state !== '' ? $state : '-',
             'city' => $order->get_billing_city() ?: '-',
             'address' => trim($order->get_billing_address_1() . ' ' . $order->get_billing_address_2()) ?: '-',
@@ -430,7 +463,7 @@ class MegaWoo_Invoice
                 'code' => $sku,
                 'name' => $item->get_name(),
                 'quantity' => $qty,
-                'unit' => 'عدد',
+                'unit' => megawoo_t('piece'),
                 'unit_price' => $unit,
                 'discount' => max(0, $line_subtotal - $line_total),
                 'total_price' => $line_subtotal,
@@ -448,7 +481,7 @@ class MegaWoo_Invoice
                 'code' => '',
                 'name' => $fee->get_name(),
                 'quantity' => 1,
-                'unit' => 'عدد',
+                'unit' => megawoo_t('piece'),
                 'unit_price' => $amount,
                 'discount' => 0,
                 'total_price' => $amount,
@@ -464,9 +497,9 @@ class MegaWoo_Invoice
             $items[] = [
                 'row' => $row,
                 'code' => '',
-                'name' => 'حمل و نقل: ' . $ship->get_name(),
+                'name' => megawoo_t('shipping') . ': ' . $ship->get_name(),
                 'quantity' => 1,
-                'unit' => 'عدد',
+                'unit' => megawoo_t('piece'),
                 'unit_price' => $amount,
                 'discount' => 0,
                 'total_price' => $amount,
@@ -505,7 +538,7 @@ class MegaWoo_Invoice
         $order_discount = (float) $order->get_discount_total();
         if ($order_discount > 0 && empty($discounts)) {
             $discounts[] = [
-                'name' => 'تخفیف سفارش',
+                'name' => megawoo_t('order_discount'),
                 'amount' => $order_discount,
             ];
         }
@@ -545,6 +578,15 @@ class MegaWoo_Invoice
             'vat' => $vat,
             'grand_total' => $grand,
         ];
+    }
+
+    private function amount_in_words($amount, array $settings): string
+    {
+        $currency = MegaWoo_Settings::currency_label();
+        if (MegaWoo_I18n::lang() !== 'fa') {
+            return MegaWoo_Locale::format_number($amount, MegaWoo_Locale::current($settings)) . ' ' . $currency;
+        }
+        return $this->number_to_words((int) round((float) $amount)) . ' ' . $currency;
     }
 
     public function number_to_words(int $number): string

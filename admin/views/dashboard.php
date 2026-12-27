@@ -11,7 +11,7 @@ $ready = trim((string) $settings['company_name']) !== '';
     <div class="megawoo-cards">
         <a class="megawoo-card" href="<?php echo esc_url(admin_url('admin.php?page=megawoo-settings')); ?>">
             <strong>تنظیمات شرکت</strong>
-            <span>نام، شناسه ملی، حساب بانکی، لوگو و مهر</span>
+            <span>بازار، زبان، شناسه مالیاتی، حساب بانکی، لوگو و مهر</span>
         </a>
         <a class="megawoo-card" href="<?php echo esc_url(admin_url('admin.php?page=megawoo-invoices')); ?>">
             <strong>فاکتورها</strong>
