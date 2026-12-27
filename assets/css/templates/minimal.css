@@ -3,8 +3,8 @@
 .min-head h1 { font-size: 20px; font-weight: 500; margin: 8px 0; }
 .min-party { margin-bottom: 16px; }
 .items-table { width: 100%; border-collapse: collapse; }
-.items-table th { text-align: right; font-weight: 500; border-bottom: 1px solid #111; padding: 6px 0; }
+.items-table th { text-align: start; font-weight: 500; border-bottom: 1px solid #111; padding: 6px 0; }
 .items-table td { padding: 8px 0; border-bottom: 1px solid #eee; }
-.items-table .name { text-align: right; }
-.min-total { margin-top: 16px; font-size: 18px; text-align: left; }
+.items-table .name { text-align: start; }
+.min-total { margin-top: 16px; font-size: 18px; text-align: end; }
 .footer-section { border: none; }

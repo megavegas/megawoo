@@ -3,7 +3,7 @@
  * Plugin Name:       مگاوو
  * Plugin URI:        https://github.com/megavegas/megawoo
  * Description:       فاکتور ووکامرس با استاندارد ایران، اروپا، عربی، آمریکا، چین و هند؛ تنظیمات شرکت، PDF، و بروزرسانی قیمت و موجودی.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            megavegas
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MEGAWOO_VERSION', '1.2.0');
+define('MEGAWOO_VERSION', '1.2.1');
 define('MEGAWOO_FILE', __FILE__);
 define('MEGAWOO_DIR', plugin_dir_path(__FILE__));
 define('MEGAWOO_URL', plugin_dir_url(__FILE__));

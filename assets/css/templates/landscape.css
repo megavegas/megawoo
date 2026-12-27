@@ -5,5 +5,5 @@
 .items-table { width: 100%; border-collapse: collapse; font-size: 11px; }
 .items-table th, .items-table td { border: 1px solid #9bb0c9; padding: 6px; text-align: center; }
 .items-table th { background: #e8eef6; }
-.items-table .name { text-align: right; }
+.items-table .name { text-align: start; }
 .footer-section { border: 1px solid #9bb0c9; }

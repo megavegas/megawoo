@@ -11,8 +11,8 @@
     <div class="info-section">
         <div class="info-column seller">
             <div class="info-row"><span class="info-label"><?php echo megawoo_te('seller'); ?>:</span><span><?php echo megawoo_h($seller['name']); ?></span></div>
-            <div class="info-row"><span class="info-label"><?php echo megawoo_h($id_label); ?>:</span><span class="number"><?php echo megawoo_h(megawoo_dash($seller_id)); ?></span></div>
-            <div class="info-row"><span class="info-label"><?php echo megawoo_h($tax_id_label); ?>:</span><span class="number"><?php echo megawoo_h(megawoo_dash($seller_tax)); ?></span></div>
+            <div class="info-row"><span class="info-label"><?php echo megawoo_label($id_label); ?>:</span><span class="number"><?php echo megawoo_h(megawoo_dash($seller_id)); ?></span></div>
+            <div class="info-row"><span class="info-label"><?php echo megawoo_label($tax_id_label); ?>:</span><span class="number"><?php echo megawoo_h(megawoo_dash($seller_tax)); ?></span></div>
             <div class="info-row"><span class="info-label"><?php echo megawoo_te('registration'); ?>:</span><span class="number"><?php echo megawoo_h(megawoo_dash($seller['registration_number'])); ?></span></div>
             <div class="info-row"><span class="info-label"><?php echo megawoo_te('address'); ?>:</span><span><?php echo megawoo_h(megawoo_dash($seller['address'])); ?></span></div>
             <div class="info-row"><span class="info-label"><?php echo megawoo_te('phone'); ?>:</span><span class="number"><?php echo megawoo_h(megawoo_dash($seller['phone'])); ?></span></div>
@@ -31,7 +31,7 @@
     </div>
     <h3 class="items-title"><?php echo megawoo_te('items_title'); ?></h3>
     <table class="items-table">
-        <thead><tr><th>#</th><th><?php echo megawoo_te('code'); ?></th><th><?php echo megawoo_te('description'); ?></th><th><?php echo megawoo_te('qty'); ?></th><th><?php echo megawoo_te('unit'); ?></th><th><?php echo megawoo_te('unit_price'); ?></th><?php if ($show_vat) : ?><th><?php echo megawoo_h($tax_name); ?></th><?php endif; ?><th><?php echo megawoo_te('line_total'); ?></th></tr></thead>
+        <thead><tr><th>#</th><th><?php echo megawoo_te('code'); ?></th><th><?php echo megawoo_te('description'); ?></th><th><?php echo megawoo_te('qty'); ?></th><th><?php echo megawoo_te('unit'); ?></th><th><?php echo megawoo_te('unit_price'); ?></th><?php if ($show_vat) : ?><th><?php echo megawoo_label($tax_name); ?></th><?php endif; ?><th><?php echo megawoo_te('line_total'); ?></th></tr></thead>
         <tbody>
         <?php foreach ($data['items'] as $item) : ?>
             <tr>

@@ -15,7 +15,7 @@
     <table class="items-table">
         <thead>
             <tr>
-                <th>#</th><th><?php echo megawoo_te('code_short'); ?></th><th><?php echo megawoo_te('description'); ?></th><th><?php echo megawoo_te('qty'); ?></th><th><?php echo megawoo_te('unit'); ?></th><th><?php echo megawoo_te('price'); ?></th><th><?php echo megawoo_te('discount'); ?></th><?php if ($show_vat) : ?><th><?php echo megawoo_h($tax_name); ?></th><?php endif; ?><th><?php echo megawoo_te('amount'); ?></th>
+                <th>#</th><th><?php echo megawoo_te('code_short'); ?></th><th><?php echo megawoo_te('description'); ?></th><th><?php echo megawoo_te('qty'); ?></th><th><?php echo megawoo_te('unit'); ?></th><th><?php echo megawoo_te('price'); ?></th><th><?php echo megawoo_te('discount'); ?></th><?php if ($show_vat) : ?><th><?php echo megawoo_label($tax_name); ?></th><?php endif; ?><th><?php echo megawoo_te('amount'); ?></th>
             </tr>
         </thead>
         <tbody>

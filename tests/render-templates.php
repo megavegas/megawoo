@@ -28,13 +28,17 @@ if (!is_dir($outDir)) {
 }
 
 $region_id = isset($_GET['region']) ? MegaWoo_Locale::sanitize((string) $_GET['region']) : 'iran';
+$lang_id = isset($_GET['lang']) ? (string) $_GET['lang'] : 'auto';
+if ($lang_id !== 'auto') {
+    $lang_id = MegaWoo_I18n::sanitize_lang($lang_id);
+}
 $settings = [
     'vat_mode' => 'woocommerce',
     'show_signatures' => '1',
     'footer_notes' => '',
     'paid_title' => 'فاکتور فروش کالا/خدمات',
     'market_region' => $region_id,
-    'invoice_lang' => 'auto',
+    'invoice_lang' => $lang_id,
     'date_calendar' => 'auto',
     'national_id' => '14000000000',
     'economic_code' => '411111111111',
@@ -132,7 +136,11 @@ foreach (MegaWoo_Templates::all() as $id => $info) {
     ob_start();
     include $root . '/templates/invoice.php';
     $html = ob_get_clean();
-    $file = $region_id === 'iran' ? $id . '.html' : $region_id . '-' . $id . '.html';
+    $prefix = $region_id === 'iran' ? '' : $region_id . '-';
+    if ($lang_id !== 'auto') {
+        $prefix .= $lang_id . '-';
+    }
+    $file = $prefix . $id . '.html';
     file_put_contents($outDir . '/' . $file, $html);
     $index .= "<a href='{$file}'>{$info['label']}</a>";
 }

@@ -2,16 +2,16 @@
 .invoice-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
 .invoice-title { flex: 1; text-align: center; }
 .invoice-title h1 { font-size: 18px; }
-.invoice-meta { width: 150px; text-align: left; font-size: 11px; }
+.invoice-meta { width: 150px; text-align: end; font-size: 11px; }
 .info-section { display: flex; border: 1px solid #333; }
 .info-column { flex: 1; padding: 6px 8px; }
-.info-column.seller { background: #f8f9fa; border-left: 1px solid #333; }
+.info-column.seller { background: #f8f9fa; border-inline-end: 1px solid #333; }
 .info-row { display: flex; font-size: 11px; }
 .info-label { font-weight: 700; min-width: 92px; }
 .items-title { font-size: 12px; text-align: center; padding: 5px; background: #e9ecef; border: 1px solid #333; border-bottom: none; margin-top: 6px; }
 .items-table { width: 100%; border-collapse: collapse; font-size: 11px; }
 .items-table th, .items-table td { border: 1px solid #333; padding: 6px 4px; text-align: center; }
 .items-table th { background: #e9ecef; }
-.items-table .name { text-align: right; }
+.items-table .name { text-align: start; }
 .items-table tfoot td { font-weight: 700; background: #f8f9fa; }
 .footer-section { border: 1px dashed #555; }

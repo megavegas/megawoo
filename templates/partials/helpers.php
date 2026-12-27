@@ -21,5 +21,10 @@ function megawoo_dash($value): string
 
 function megawoo_te(string $key): string
 {
-    return esc_html(megawoo_t($key));
+    return megawoo_label(megawoo_t($key));
+}
+
+function megawoo_label($text): string
+{
+    return '<bdi>' . esc_html((string) $text) . '</bdi>';
 }

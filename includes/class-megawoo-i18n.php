@@ -17,6 +17,9 @@ class MegaWoo_I18n
     /** @var string */
     private static $lang = 'fa';
 
+    /** @var string */
+    private static $dir = 'rtl';
+
     public static function languages(): array
     {
         return [
@@ -42,6 +45,15 @@ class MegaWoo_I18n
         }
         self::$lang = self::sanitize_lang($lang);
         self::$pack = self::load(self::$lang);
+        $explicit = (string) ($settings['invoice_lang'] ?? 'auto');
+        if ($explicit === 'auto' || $explicit === '') {
+            self::$dir = (string) (MegaWoo_Locale::current($settings)['dir'] ?? 'rtl');
+        } else {
+            self::$dir = in_array(self::$lang, ['fa', 'ar'], true) ? 'rtl' : 'ltr';
+        }
+        if (self::$dir !== 'ltr') {
+            self::$dir = 'rtl';
+        }
     }
 
     public static function lang(): string
@@ -66,7 +78,10 @@ class MegaWoo_I18n
 
     public static function dir(): string
     {
-        return in_array(self::lang(), ['fa', 'ar'], true) ? 'rtl' : 'ltr';
+        if (self::$pack === null) {
+            self::boot();
+        }
+        return self::$dir;
     }
 
     public static function font_stack(): string

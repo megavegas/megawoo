@@ -73,6 +73,16 @@ MegaWoo_Locale::set_context(['market_region' => 'arabic', 'invoice_lang' => 'aut
 MegaWoo_I18n::boot(['market_region' => 'arabic', 'invoice_lang' => 'auto']);
 megawoo_assert(MegaWoo_I18n::dir() === 'rtl' && megawoo_t('buyer') === 'المشتري', 'arabic rtl');
 
+MegaWoo_I18n::boot(['market_region' => 'iran', 'invoice_lang' => 'en']);
+megawoo_assert(MegaWoo_I18n::lang() === 'en' && MegaWoo_I18n::dir() === 'ltr', 'iran english invoice is ltr');
+
+MegaWoo_I18n::boot(['market_region' => 'europe', 'invoice_lang' => 'fa']);
+megawoo_assert(MegaWoo_I18n::lang() === 'fa' && MegaWoo_I18n::dir() === 'rtl', 'europe persian invoice is rtl');
+
+MegaWoo_Locale::set_context(['market_region' => 'china', 'invoice_lang' => 'auto']);
+MegaWoo_I18n::boot(['market_region' => 'china', 'invoice_lang' => 'auto']);
+megawoo_assert(MegaWoo_I18n::dir() === 'ltr', 'china auto ltr');
+
 MegaWoo_Locale::set_context(['market_region' => 'usa', 'invoice_lang' => 'auto', 'date_calendar' => 'auto']);
 $usaDate = MegaWoo_Locale::format_timestamp(strtotime('2026-12-27 18:00:00 UTC'), ['market_region' => 'usa', 'date_calendar' => 'auto']);
 megawoo_assert($usaDate === '12/27/2026', 'usa date format');

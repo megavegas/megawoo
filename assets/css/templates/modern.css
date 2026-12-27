@@ -2,7 +2,7 @@
 .modern-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .modern-kicker { color: #5b6b82; font-size: 11px; }
 .modern-top h1 { font-size: 22px; }
-.modern-chip { background: #eef4ff; color: #1d4e89; padding: 8px 12px; border-radius: 12px; text-align: left; }
+.modern-chip { background: #eef4ff; color: #1d4e89; padding: 8px 12px; border-radius: 12px; text-align: end; }
 .modern-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 .modern-card { background: #f7f8fb; border-radius: 12px; padding: 12px; }
 .modern-card.accent { background: #163a66; color: #fff; }
