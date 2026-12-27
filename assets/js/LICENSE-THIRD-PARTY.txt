@@ -1,0 +1,7 @@
+html2canvas
+License: MIT
+https://github.com/niklasvh/html2canvas
+
+jsPDF
+License: MIT
+https://github.com/parallax/jsPDF

@@ -1,0 +1,72 @@
+.megawoo-wrap {
+    max-width: 1200px;
+}
+
+.megawoo-lead {
+    font-size: 14px;
+    max-width: 720px;
+}
+
+.megawoo-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.megawoo-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 10px;
+    padding: 16px;
+    text-decoration: none;
+    color: #1d2327;
+}
+
+.megawoo-card strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.megawoo-card span {
+    color: #50575e;
+}
+
+.megawoo-toolbar,
+.megawoo-search,
+.megawoo-import,
+.megawoo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.megawoo-catalog-table input.small-text,
+.megawoo-catalog-table select {
+    width: 100%;
+    max-width: 120px;
+}
+
+.megawoo-row-status {
+    display: inline-block;
+    min-width: 70px;
+    margin-right: 6px;
+    color: #1d4e89;
+}
+
+.megawoo-media-preview img {
+    max-width: 120px;
+    max-height: 70px;
+    display: block;
+    margin-bottom: 8px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    padding: 4px;
+}
+
+.megawoo-settings h2 {
+    margin-top: 28px;
+}

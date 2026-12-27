@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>پیش‌نمایش فاکتور مگاوو</title>
+    <style>
+        body { font-family: Tahoma, Arial, sans-serif; background:#f3f4f6; margin:0; padding:24px; }
+        .invoice-container { width: 210mm; min-height: 240mm; margin: 0 auto; padding: 10mm; background:#fff; border:1px solid #ccc; }
+        .invoice-header { display:flex; justify-content:space-between; }
+        .invoice-title { flex:1; text-align:center; }
+        .info-section { display:flex; border:1px solid #333; }
+        .info-column { flex:1; padding:8px; }
+        .info-column.seller { background:#f8f9fa; border-left:1px solid #333; }
+        .info-row { display:flex; font-size:12px; }
+        .info-label { font-weight:bold; min-width:90px; }
+        table { width:100%; border-collapse:collapse; margin-top:8px; font-size:12px; }
+        th, td { border:1px solid #333; padding:6px; text-align:center; }
+        th { background:#e9ecef; }
+        .toolbar { text-align:center; margin-bottom:16px; }
+        button { padding:8px 16px; margin:0 4px; }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <button onclick="window.print()">چاپ فاکتور</button>
+        <button onclick="alert('در افزونه واقعی فایل PDF ساخته می‌شود.')">دانلود PDF</button>
+    </div>
+    <div class="invoice-container">
+        <div class="invoice-header">
+            <div>لوگو</div>
+            <div class="invoice-title"><h1>فاکتور فروش کالا/خدمات</h1></div>
+            <div>شماره: 12045<br>تاریخ: 1404/10/06</div>
+        </div>
+        <div class="info-section">
+            <div class="info-column seller">
+                <div class="info-row"><span class="info-label">فروشنده:</span><span>فروشگاه نمونه</span></div>
+                <div class="info-row"><span class="info-label">شناسه ملی:</span><span>14000000000</span></div>
+                <div class="info-row"><span class="info-label">تلفن:</span><span>02100000000</span></div>
+            </div>
+            <div class="info-column">
+                <div class="info-row"><span class="info-label">نام خریدار:</span><span>خریدار نمونه</span></div>
+                <div class="info-row"><span class="info-label">تلفن:</span><span>09120000000</span></div>
+            </div>
+        </div>
+        <table>
+            <thead><tr><th>#</th><th>کد کالا</th><th>شرح کالا</th><th>تعداد</th><th>بهای واحد</th><th>مبلغ کل</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>SKU-100</td><td>یخچال نمونه</td><td>1</td><td>15,000,000</td><td>15,000,000</td></tr>
+            </tbody>
+        </table>
+        <p>مبلغ به حروف: <strong>پانزده میلیون ریال</strong></p>
+    </div>
+</body>
+</html>
