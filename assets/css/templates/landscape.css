@@ -1,0 +1,9 @@
+@page { size: A4 landscape; margin: 8mm; }
+.invoice-container { width: 297mm; min-height: 210mm; }
+.land-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 3px solid #1d4e89; padding-bottom: 8px; }
+.land-head h1 { font-size: 18px; }
+.items-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.items-table th, .items-table td { border: 1px solid #9bb0c9; padding: 6px; text-align: center; }
+.items-table th { background: #e8eef6; }
+.items-table .name { text-align: right; }
+.footer-section { border: 1px solid #9bb0c9; }

@@ -51,6 +51,7 @@ class MegaWoo_Settings
             'show_signatures' => '1',
             'customer_can_download' => '1',
             'date_calendar' => 'jalali',
+            'invoice_template' => 'classic',
         ];
     }
 
@@ -106,6 +107,7 @@ class MegaWoo_Settings
         $out['show_signatures'] = !empty($input['show_signatures']) ? '1' : '0';
         $out['customer_can_download'] = !empty($input['customer_can_download']) ? '1' : '0';
         $out['date_calendar'] = (($input['date_calendar'] ?? '') === 'gregorian') ? 'gregorian' : 'jalali';
+        $out['invoice_template'] = MegaWoo_Templates::sanitize((string) ($input['invoice_template'] ?? 'classic'));
 
         foreach (['logo_id', 'logo2_id', 'stamp_id', 'signature_id'] as $media) {
             $out[$media] = isset($input[$media]) ? absint($input[$media]) : 0;

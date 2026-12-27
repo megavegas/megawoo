@@ -14,3 +14,4 @@ dist/
 *.zip
 tools/
 tests/output/
+tests/previews/

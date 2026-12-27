@@ -17,6 +17,10 @@ $ready = trim((string) $settings['company_name']) !== '';
             <strong>فاکتورها</strong>
             <span>مشاهده، چاپ و دانلود PDF</span>
         </a>
+        <a class="megawoo-card" href="<?php echo esc_url(admin_url('admin.php?page=megawoo-templates')); ?>">
+            <strong>مدل فاکتور</strong>
+            <span>ده شیوه نمایش با فونت ایران‌سنس</span>
+        </a>
         <a class="megawoo-card" href="<?php echo esc_url(admin_url('admin.php?page=megawoo-catalog')); ?>">
             <strong>قیمت و موجودی</strong>
             <span>ویرایش لیستی یا ورود و خروج اکسل</span>

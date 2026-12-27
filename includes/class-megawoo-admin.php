@@ -43,6 +43,7 @@ class MegaWoo_Admin
         );
         add_submenu_page('megawoo', 'پیشخوان', 'پیشخوان', 'manage_woocommerce', 'megawoo', [$this, 'render_dashboard']);
         add_submenu_page('megawoo', 'فاکتورها', 'فاکتورها', 'manage_woocommerce', 'megawoo-invoices', [$this, 'render_invoices']);
+        add_submenu_page('megawoo', 'مدل فاکتور', 'مدل فاکتور', 'manage_woocommerce', 'megawoo-templates', [$this, 'render_templates']);
         add_submenu_page('megawoo', 'قیمت و موجودی', 'قیمت و موجودی', 'manage_woocommerce', 'megawoo-catalog', [$this, 'render_catalog']);
         add_submenu_page('megawoo', 'تنظیمات', 'تنظیمات', 'manage_woocommerce', 'megawoo-settings', [$this, 'render_settings']);
         add_submenu_page('megawoo', 'راهنما', 'راهنما', 'manage_woocommerce', 'megawoo-help', [$this, 'render_help']);
@@ -53,7 +54,8 @@ class MegaWoo_Admin
         if (strpos($hook, 'megawoo') === false) {
             return;
         }
-        wp_enqueue_style('megawoo-admin', MEGAWOO_URL . 'admin/css/admin.css', [], MEGAWOO_VERSION);
+        wp_enqueue_style('megawoo-iransans', MEGAWOO_URL . 'assets/css/iransans.css', [], MEGAWOO_VERSION);
+        wp_enqueue_style('megawoo-admin', MEGAWOO_URL . 'admin/css/admin.css', ['megawoo-iransans'], MEGAWOO_VERSION);
         wp_enqueue_media();
         wp_enqueue_script('megawoo-admin', MEGAWOO_URL . 'admin/js/admin.js', ['jquery'], MEGAWOO_VERSION, true);
         wp_localize_script('megawoo-admin', 'MegaWooAdmin', [
@@ -133,5 +135,13 @@ class MegaWoo_Admin
     public function render_help(): void
     {
         include MEGAWOO_DIR . 'admin/views/help.php';
+    }
+
+    public function render_templates(): void
+    {
+        $settings = MegaWoo_Settings::get();
+        $templates = MegaWoo_Templates::all();
+        $current = MegaWoo_Templates::current($settings);
+        include MEGAWOO_DIR . 'admin/views/templates.php';
     }
 }

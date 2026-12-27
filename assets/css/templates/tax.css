@@ -1,0 +1,9 @@
+.invoice-container { border: 2px solid #111; }
+.tax-banner { text-align: center; font-weight: 700; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 8px; }
+.invoice-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.invoice-title { flex: 1; text-align: center; }
+.party-table, .items-table { width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 8px; }
+.party-table th, .party-table td, .items-table th, .items-table td { border: 1px solid #111; padding: 4px; text-align: center; }
+.party-table th, .items-table th { background: #f0f0f0; }
+.items-table .name { text-align: right; }
+.footer-section { border: 1px solid #111; }

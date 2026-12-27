@@ -1,0 +1,13 @@
+.invoice-container { border-radius: 16px; box-shadow: 0 10px 30px rgba(20,40,80,.08); }
+.modern-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.modern-kicker { color: #5b6b82; font-size: 11px; }
+.modern-top h1 { font-size: 22px; }
+.modern-chip { background: #eef4ff; color: #1d4e89; padding: 8px 12px; border-radius: 12px; text-align: left; }
+.modern-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.modern-card { background: #f7f8fb; border-radius: 12px; padding: 12px; }
+.modern-card.accent { background: #163a66; color: #fff; }
+.modern-card h3 { font-size: 12px; margin-bottom: 6px; }
+.modern-amount { font-size: 22px; font-weight: 700; }
+.modern-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eceff3; }
+.muted { color: #6b7280; font-size: 11px; }
+.footer-section { background: #f7f8fb; border-radius: 12px; }

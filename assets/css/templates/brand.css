@@ -1,0 +1,15 @@
+.invoice-container { padding: 0 0 10mm; overflow: hidden; }
+.brand-hero {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #163a66; color: #fff; padding: 14px 12mm;
+}
+.brand-hero h1 { font-size: 20px; }
+.brand-meta { text-align: left; }
+.brand-grid, .items-table, .brand-sum, .notes, .total-words, .invoice-footer { margin-left: 12mm; margin-right: 12mm; }
+.brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; margin-bottom: 12px; }
+.items-table { width: calc(100% - 24mm); border-collapse: collapse; }
+.items-table th { background: #e8eef6; }
+.items-table th, .items-table td { padding: 8px; border-bottom: 1px solid #d5deea; text-align: center; }
+.items-table .name { text-align: right; }
+.brand-sum { margin-top: 12px; font-size: 16px; text-align: left; }
+.footer-section { border: 1px solid #d5deea; }

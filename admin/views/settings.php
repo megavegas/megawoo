@@ -83,6 +83,17 @@ $media_fields = [
 
         <h2>فاکتور</h2>
         <table class="form-table" role="presentation">
+            <tr>
+                <th>مدل نمایش</th>
+                <td>
+                    <select name="invoice_template">
+                        <?php foreach (MegaWoo_Templates::all() as $id => $info) : ?>
+                            <option value="<?php echo esc_attr($id); ?>" <?php selected($settings['invoice_template'] ?? 'classic', $id); ?>><?php echo esc_html($info['label']); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <p class="description">ده مدل در صفحه مدل فاکتور قابل پیش‌نمایش است. فونت همه مدل‌ها ایران‌سنس است.</p>
+                </td>
+            </tr>
             <tr><th>عنوان فاکتور پرداخت‌شده</th><td><input type="text" name="paid_title" class="regular-text" value="<?php echo esc_attr($settings['paid_title']); ?>"></td></tr>
             <tr><th>عنوان پیش‌فاکتور</th><td><input type="text" name="unpaid_title" class="regular-text" value="<?php echo esc_attr($settings['unpaid_title']); ?>"></td></tr>
             <tr><th>شماره سفارش همان شماره فاکتور باشد</th><td><label><input type="checkbox" name="use_order_id" value="1" <?php checked($settings['use_order_id'], '1'); ?>> بله</label></td></tr>

@@ -26,6 +26,7 @@ class MegaWoo_Invoice
     {
         add_action('admin_post_megawoo_invoice', [$this, 'render_admin']);
         add_action('admin_post_megawoo_invoice_customer', [$this, 'render_customer']);
+        add_action('admin_post_megawoo_preview_invoice', [$this, 'render_preview']);
         add_filter('woocommerce_my_account_my_orders_actions', [$this, 'account_actions'], 10, 2);
         add_action('woocommerce_order_details_after_order_table', [$this, 'account_order_button']);
         add_filter('woocommerce_admin_order_actions', [$this, 'admin_order_actions'], 20, 2);
@@ -39,7 +40,7 @@ class MegaWoo_Invoice
         }
         $order_id = isset($_GET['order_id']) ? absint($_GET['order_id']) : 0;
         check_admin_referer('megawoo_invoice_' . $order_id);
-        $this->output($order_id);
+        $this->output($order_id, $this->requested_template());
     }
 
     public function render_customer(): void
@@ -56,7 +57,20 @@ class MegaWoo_Invoice
         if (!$order || (int) $order->get_customer_id() !== get_current_user_id()) {
             wp_die('سفارش یافت نشد.');
         }
-        $this->output($order_id);
+        $this->output($order_id, $this->requested_template());
+    }
+
+    public function render_preview(): void
+    {
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die('دسترسی ندارید.');
+        }
+        check_admin_referer('megawoo_preview_invoice');
+        $template = $this->requested_template();
+        $data = $this->sample_data($template);
+        nocache_headers();
+        include MEGAWOO_DIR . 'templates/invoice.php';
+        exit;
     }
 
     public function account_actions(array $actions, $order): array
@@ -124,11 +138,21 @@ class MegaWoo_Invoice
         echo '<p><a class="button button-primary" href="' . esc_url($url) . '" target="_blank" rel="noopener">مشاهده / دانلود PDF</a></p>';
     }
 
-    public function admin_url(int $order_id): string
+    public function admin_url(int $order_id, string $template = ''): string
     {
+        $url = admin_url('admin-post.php?action=megawoo_invoice&order_id=' . $order_id);
+        if ($template !== '') {
+            $url .= '&template=' . rawurlencode(MegaWoo_Templates::sanitize($template));
+        }
+        return wp_nonce_url($url, 'megawoo_invoice_' . $order_id);
+    }
+
+    public function preview_url(string $template = ''): string
+    {
+        $template = MegaWoo_Templates::sanitize($template !== '' ? $template : MegaWoo_Templates::current());
         return wp_nonce_url(
-            admin_url('admin-post.php?action=megawoo_invoice&order_id=' . $order_id),
-            'megawoo_invoice_' . $order_id
+            admin_url('admin-post.php?action=megawoo_preview_invoice&template=' . rawurlencode($template)),
+            'megawoo_preview_invoice'
         );
     }
 
@@ -140,15 +164,111 @@ class MegaWoo_Invoice
         );
     }
 
-    public function output(int $order_id): void
+    public function output(int $order_id, string $template = ''): void
     {
         $data = $this->get_data($order_id);
         if ($data === null) {
             wp_die('سفارش یافت نشد.');
         }
+        $data = $this->attach_template($data, $template, $order_id, false);
         nocache_headers();
         include MEGAWOO_DIR . 'templates/invoice.php';
         exit;
+    }
+
+    private function requested_template(): string
+    {
+        $raw = isset($_GET['template']) ? sanitize_key(wp_unslash($_GET['template'])) : '';
+        return $raw !== '' ? MegaWoo_Templates::sanitize($raw) : MegaWoo_Templates::current();
+    }
+
+    private function attach_template(array $data, string $template, int $order_id, bool $preview): array
+    {
+        $template = MegaWoo_Templates::sanitize($template !== '' ? $template : MegaWoo_Templates::current());
+        $meta = MegaWoo_Templates::meta($template);
+        $data['template_id'] = $template;
+        $data['orientation'] = $meta['orientation'];
+        $links = [];
+        foreach (MegaWoo_Templates::all() as $id => $info) {
+            $links[] = [
+                'label' => $info['label'],
+                'url' => $preview ? $this->preview_url($id) : $this->admin_url($order_id, $id),
+                'active' => $id === $template,
+            ];
+        }
+        $data['template_links'] = current_user_can('manage_woocommerce') ? $links : [];
+        return $data;
+    }
+
+    public function sample_data(string $template = ''): array
+    {
+        $settings = MegaWoo_Settings::get();
+        $template = MegaWoo_Templates::sanitize($template !== '' ? $template : MegaWoo_Templates::current());
+        $data = [
+            'order_id' => 0,
+            'invoice_number' => '1404-1001',
+            'date' => MegaWoo_Jalali::format_timestamp(time(), (string) $settings['date_calendar']),
+            'is_paid' => true,
+            'title' => $settings['paid_title'],
+            'seller' => [
+                'name' => $settings['company_name'] !== '' ? $settings['company_name'] : 'فروشگاه نمونه',
+                'economic_code' => $settings['economic_code'] ?: '411111111111',
+                'national_id' => $settings['national_id'] ?: '14000000000',
+                'registration_number' => $settings['registration_number'] ?: '12345',
+                'state' => $settings['state'] ?: 'تهران',
+                'city' => $settings['city'] ?: 'تهران',
+                'address' => $settings['address'] ?: 'تهران، خیابان نمونه',
+                'postal_code' => $settings['postal_code'] ?: '1911111111',
+                'phone' => $settings['phone'] ?: '02100000000',
+                'fax' => $settings['fax'],
+                'email' => $settings['email'],
+                'website' => $settings['website'],
+                'bank_name' => $settings['bank_name'] ?: 'بانک نمونه',
+                'bank_branch' => $settings['bank_branch'],
+                'account_holder' => $settings['account_holder'],
+                'account_number' => $settings['account_number'],
+                'iban' => $settings['iban'] ?: 'IR000000000000000000000000',
+                'card_number' => $settings['card_number'],
+                'show_bank' => $settings['show_bank'] === '1',
+            ],
+            'buyer' => [
+                'name' => 'خریدار نمونه',
+                'company' => '',
+                'economic_code' => '',
+                'national_id' => '0012345678',
+                'state' => 'تهران',
+                'city' => 'تهران',
+                'address' => 'خیابان آزادی',
+                'postal_code' => '1411111111',
+                'phone' => '09120000000',
+                'email' => 'buyer@example.com',
+            ],
+            'items' => [
+                ['row' => 1, 'code' => 'SKU-100', 'name' => 'یخچال نمونه', 'quantity' => 1, 'unit' => 'عدد', 'unit_price' => 15000000, 'discount' => 0, 'total_price' => 15000000, 'vat' => 1500000, 'final_price' => 15000000, 'type' => 'product'],
+                ['row' => 2, 'code' => 'SKU-220', 'name' => 'ماشین لباسشویی نمونه', 'quantity' => 2, 'unit' => 'عدد', 'unit_price' => 8000000, 'discount' => 500000, 'total_price' => 16000000, 'vat' => 1550000, 'final_price' => 16000000, 'type' => 'product'],
+            ],
+            'discounts' => [
+                ['name' => 'جشنواره', 'amount' => 500000],
+            ],
+            'totals' => [
+                'quantity' => 3,
+                'subtotal' => 31000000,
+                'discount' => 500000,
+                'vat' => 3050000,
+                'grand_total' => 33550000,
+            ],
+            'total_in_words' => $this->number_to_words(33550000) . ' ' . MegaWoo_Settings::currency_label(),
+            'currency_label' => MegaWoo_Settings::currency_label(),
+            'payment_method' => 'پرداخت آنلاین',
+            'transaction_id' => 'TRX-1001',
+            'customer_note' => '',
+            'settings' => $settings,
+            'logo_url' => MegaWoo_Settings::media_url((int) $settings['logo_id']),
+            'logo2_url' => MegaWoo_Settings::media_url((int) $settings['logo2_id']),
+            'stamp_url' => MegaWoo_Settings::media_url((int) $settings['stamp_id']),
+            'signature_url' => MegaWoo_Settings::media_url((int) $settings['signature_id']),
+        ];
+        return $this->attach_template($data, $template, 0, true);
     }
 
     public function get_data(int $order_id): ?array

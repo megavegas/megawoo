@@ -1,0 +1,9 @@
+.invoice-container { padding: 8mm; }
+.compact-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; border-bottom: 2px solid #222; padding-bottom: 6px; margin-bottom: 6px; }
+.compact-head h1 { font-size: 15px; }
+.compact-buyer { text-align: left; font-size: 11px; }
+.items-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+.items-table th, .items-table td { border-bottom: 1px solid #ccc; padding: 3px 4px; text-align: center; }
+.items-table .name { text-align: right; }
+.compact-total { text-align: left; margin-top: 8px; font-size: 13px; }
+.footer-section { min-height: 80px; border-top: 1px solid #ddd; }

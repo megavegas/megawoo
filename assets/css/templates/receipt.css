@@ -1,0 +1,13 @@
+body { background: #ddd; }
+.invoice-container {
+  width: 80mm; min-height: auto; padding: 6mm 5mm; border: 1px dashed #999;
+  font-size: 11px;
+}
+.receipt-center { text-align: center; }
+.receipt-center h1 { font-size: 14px; margin: 6px 0; }
+.receipt-line { border-top: 1px dashed #444; margin: 8px 0; }
+.receipt-item { margin-bottom: 6px; }
+.receipt-row { display: flex; justify-content: space-between; }
+.receipt-row.total { font-size: 13px; }
+.thanks { margin-top: 10px; }
+.invoice-footer { display: none; }

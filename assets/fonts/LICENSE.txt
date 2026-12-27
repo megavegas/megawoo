@@ -1,0 +1,6 @@
+IRANSans / IRANSansX
+Copyright: Fontiran
+https://fontiran.com
+
+These files are bundled so MegaWoo invoices render with IRANSans.
+The shop owner must hold a valid IRANSans license for production use.

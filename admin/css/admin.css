@@ -1,3 +1,12 @@
+.megawoo-wrap,
+.megawoo-wrap input,
+.megawoo-wrap select,
+.megawoo-wrap textarea,
+.megawoo-wrap button,
+.megawoo-wrap .button {
+    font-family: "IRANSans", Tahoma, sans-serif;
+}
+
 .megawoo-wrap {
     max-width: 1200px;
 }
@@ -69,4 +78,41 @@
 
 .megawoo-settings h2 {
     margin-top: 28px;
+}
+
+.megawoo-template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.megawoo-template-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+}
+
+.megawoo-template-card.is-active,
+.megawoo-template-card:has(input:checked) {
+    border-color: #163a66;
+    box-shadow: 0 0 0 1px #163a66;
+}
+
+.megawoo-template-card strong,
+.megawoo-template-card span,
+.megawoo-template-card a {
+    display: block;
+}
+
+.megawoo-template-card span {
+    color: #50575e;
+    margin: 6px 0 10px;
+}
+
+.megawoo-template-card input {
+    margin-left: 6px;
 }
